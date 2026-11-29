@@ -1,37 +1,51 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"
-  <title>PetNest Mauritius</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetNest Mauritius</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f6f8f6;
   color: #26352d;
 }
+
 header {
   background: #285c48;
   color: white;
   text-align: center;
   padding: 35px 20px;
 }
-header h1 { margin: 0; font-size: 32px; }
-header p { margin-bottom: 0; }
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
 .container {
   max-width: 1000px;
   margin: auto;
   padding: 20px;
 }
+
 .searchbox {
   background: white;
   padding: 20px;
   border-radius: 14px;
   box-shadow: 0 3px 10px #00000008;
 }
+
 input, select {
   width: 100%;
   padding: 13px;
@@ -40,19 +54,25 @@ input, select {
   border-radius: 8px;
   font-size: 16px;
 }
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
   gap: 16px;
   margin-top: 20px;
 }
+
 .card {
   background: white;
   padding: 20px;
   border-radius: 14px;
   box-shadow: 0 3px 10px #00000008;
 }
-.card h3 { color: #285c48; }
+
+.card h3 {
+  color: #285c48;
+}
+
 .tag {
   display: inline-block;
   background: #e5f1e9;
@@ -60,11 +80,13 @@ input, select {
   border-radius: 20px;
   font-size: 13px;
 }
+
 footer {
   text-align: center;
   padding: 25px;
   color: #777;
 }
+
 button {
   background: #285c48;
   color: white;
@@ -73,12 +95,24 @@ button {
   padding: 12px;
   cursor: pointer;
 }
+
+.card a {
+  color: #285c48;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1>PetNest Mauritius 🐾</h1>
+  <h1>🐾 PetNest Mauritius</h1>
   <p>Find the right daycare for your little one.</p>
 </header>
 
@@ -87,8 +121,11 @@ button {
   <div class="searchbox">
     <h2>Find a daycare</h2>
 
-    <input id="search" placeholder="Search name or town..."
-    oninput="filterPlaces()">
+    <input
+      id="search"
+      placeholder="Search name, town or address..."
+      oninput="filterPlaces()"
+    >
 
     <select id="district" onchange="filterPlaces()">
       <option value="">All districts</option>
@@ -100,6 +137,7 @@ button {
       <option>Plaines Wilhems</option>
       <option>Port Louis</option>
       <option>Riviere du Rempart</option>
+      <option>Riviere Noire</option>
       <option>Savanne</option>
     </select>
   </div>
@@ -109,11 +147,13 @@ button {
 </div>
 
 <footer>
-  MyGarderie Mauritius © 2026
+  PetNest Mauritius © 2026
 </footer>
 
 <script>
+
 const daycares = [
+
   {
     name: "Happy Valley Pet Care Services",
     town: "Belle Vue Maurel",
@@ -121,6 +161,7 @@ const daycares = [
     address: "Royal Road, Mon Loisir, Belle Vue Maurel",
     phone: "57765834"
   },
+
   {
     name: "Dogzy Hub",
     town: "La Marie",
@@ -128,6 +169,7 @@ const daycares = [
     address: "La Brasserie Road, La Marie",
     phone: "59330502"
   },
+
   {
     name: "BowBow Pets Boarding",
     town: "Vacoas",
@@ -135,6 +177,7 @@ const daycares = [
     address: "Kistoo Lane, Vacoas-Phoenix",
     phone: "57977331"
   },
+
   {
     name: "O'chadog",
     town: "Grand Baie",
@@ -142,6 +185,7 @@ const daycares = [
     address: "XHR6+87F, Grand Baie",
     phone: "59230498"
   },
+
   {
     name: "Woof N Wash",
     town: "Calodyne",
@@ -149,6 +193,7 @@ const daycares = [
     address: "Royal Road, Calodyne",
     phone: "54221515"
   },
+
   {
     name: "Le Coin Animalier",
     town: "Albion",
@@ -156,6 +201,7 @@ const daycares = [
     address: "Avenue des Carpes, Albion",
     phone: "58024457"
   },
+
   {
     name: "Le Fluffy Chef",
     town: "Grande Riviere Noire",
@@ -163,6 +209,7 @@ const daycares = [
     address: "Vanilla Village, Royal Road, Grande Riviere Noire",
     phone: "54904848"
   },
+
   {
     name: "Royal Paw Boarding Kennel",
     town: "Vacoas",
@@ -170,6 +217,7 @@ const daycares = [
     address: "John Kennedy Avenue, Vacoas-Phoenix",
     phone: "6373025"
   },
+
   {
     name: "Cyno Pro",
     town: "Albion",
@@ -177,6 +225,7 @@ const daycares = [
     address: "La Mecque, Albion",
     phone: "58267712"
   },
+
   {
     name: "Aristochiens",
     town: "Bambous",
@@ -184,6 +233,7 @@ const daycares = [
     address: "Avenues des Folles Herbes, Eaux-Bonnes, Bambous",
     phone: "4525984"
   },
+
   {
     name: "Les Copains Dog Pension",
     town: "Balaclava",
@@ -191,6 +241,7 @@ const daycares = [
     address: "Balaclava",
     phone: "58590831"
   },
+
   {
     name: "Ragastaff Kennel",
     town: "Quatre Bornes",
@@ -198,9 +249,11 @@ const daycares = [
     address: "Quatre Bornes",
     phone: ""
   }
+
 ];
 
 function displayPlaces(data) {
+
   const list = document.getElementById("listings");
 
   if (data.length === 0) {
@@ -210,29 +263,54 @@ function displayPlaces(data) {
 
   list.innerHTML = data.map(place => `
     <div class="card">
+
       <h3>${place.name}</h3>
+
       <span class="tag">${place.district}</span>
+
       <p>📍 ${place.town}</p>
-      <p>☎ ${place.phone || "Contact details coming soon"}</p>
+
+      <p>🏠 ${place.address}</p>
+
+      <p>
+        ☎ ${
+          place.phone
+          ? `<a href="tel:${place.phone}">${place.phone}</a>`
+          : "Contact details coming soon"
+        }
+      </p>
+
     </div>
   `).join("");
+
 }
 
 function filterPlaces() {
+
   const search = document.getElementById("search")
-    .value.toLowerCase();
+    .value.toLowerCase().trim();
+
   const district = document.getElementById("district").value;
 
   const filtered = daycares.filter(place =>
-    (place.name.toLowerCase().includes(search) ||
-     place.town.toLowerCase().includes(search)) &&
+
+    (
+      place.name.toLowerCase().includes(search) ||
+      place.town.toLowerCase().includes(search) ||
+      place.address.toLowerCase().includes(search) ||
+      place.district.toLowerCase().includes(search)
+    ) &&
+
     (district === "" || place.district === district)
+
   );
 
   displayPlaces(filtered);
+
 }
 
 displayPlaces(daycares);
+
 </script>
 
 </body>
